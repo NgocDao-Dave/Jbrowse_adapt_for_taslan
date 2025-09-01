@@ -1,0 +1,55 @@
+{
+  "assemblies": [
+    {
+      "name": "Taslan",
+      "sequence": {
+        "type": "ReferenceSequenceTrack",
+        "trackId": "Taslan-ReferenceSequenceTrack",
+        "adapter": {
+          "type": "IndexedFastaAdapter",
+          "fastaLocation": {
+            "uri": "Taslan_draft_genome_HiFiasm_p.fasta",
+            "locationType": "UriLocation"
+          },
+          "faiLocation": {
+            "uri": "Taslan_draft_genome_HiFiasm_p.fasta.fai",
+            "locationType": "UriLocation"
+          }
+        }
+      }
+    }
+  ],
+  "configuration": {},
+  "connections": [],
+  "defaultSession": {
+    "name": "New Session"
+  },
+  "tracks": [
+    {
+      "type": "FeatureTrack",
+      "trackId": "Taslan_genome_annotation.gff",
+      "name": "Taslan genes",
+      "adapter": {
+        "type": "Gff3TabixAdapter",
+        "gffGzLocation": {
+          "uri": "Taslan_genome_annotation.gff.gz",
+          "locationType": "UriLocation"
+        },
+        "index": {
+          "location": {
+            "uri": "Taslan_genome_annotation.gff.gz.tbi",
+            "locationType": "UriLocation"
+          },
+          "indexType": "TBI"
+        }
+      },
+      "category": ["Annotation"],
+      "assemblyNames": ["Taslan"],
+      "formatDetails": {
+ 	 "feature": "jexl:{eFPSeq:'<a target=_blank href=\"http://localhost:13030/?locus='+(feature.id||feature.Name||feature.name)+'&dataset=cgi-bin/data/taslan.xml\">Open in eFP-Seq</a>'}"
+      }
+
+    }
+  ]
+}
+
